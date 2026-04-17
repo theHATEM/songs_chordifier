@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guitar Rhythm & Chord Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Chord & Rhythm Lab</h1>
+      <button class="btn-clear" onclick="clearAllChords()">
+        Clear Library
+      </button>
+    </div>
+
+    <!-- 1. CHORD LIBRARY -->
+    <div class="chords-container" id="chordsContainer"></div>
+
+    <!-- 2. SLIDESHOW DISPLAY -->
+    <div class="slideshow-container">
+      <div class="slideshow-card">
+        <small>CURRENT CHORD</small>
+        <div id="activeChordDisplay" class="active-chord-display">---</div>
+      </div>
+    </div>
+    <div class="pages-container" id="pagesContainer"></div>
+
+    <!-- 3. CONTROL PANEL -->
+    <div class="bottom-container">
+      <div class="tools-bar">
+        <div class="control-group">
+          <button class="play-btn" id="playBtn" onclick="toggleTimer()">
+            Start
+          </button>
+          <div class="input-wrapper">
+            <label>BPM</label>
+            <input
+              type="number"
+              id="bpm"
+              value="120"
+              min="20"
+              max="300"
+              onchange="changeBpm()"
+            />
+          </div>
+          <div class="input-wrapper">
+            <label>Division</label>
+            <select id="resolution" onchange="changeResolution()">
+              <option value="4">1/4 Notes</option>
+              <option value="8" selected>1/8 Notes</option>
+              <option value="16">1/16 Notes</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <button
+            style="
+              background: var(--primary);
+              color: white;
+              border: none;
+              padding: 10px;
+              width: 40px;
+              height: 40px;
+              font-size: 16px;
+              left: 30px;
+              position: relative;
+              border-radius: 100%;
+              font-weight: bold;
+              cursor: pointer;
+            "
+            onclick="addNewPage()"
+          >
+            +
+          </button>
+          <div id="beatLabel" class="beat-status">Beat: 1</div>
+        </div>
+      </div>
+
+      <!-- SEQUENCE LANE (Assigning Chords) -->
+      <div class="lane-section">
+        <label
+          >Chord Sequence
+          <small>(Select a chord above, then click here)</small></label
+        >
+        <div class="chord-lane" id="chordLane"></div>
+      </div>
+
+      <!-- STRUMMING LANE (D/U/X) -->
+      <div class="lane-section">
+        <label>Strumming Pattern <small>(Click to cycle D/U/X)</small></label>
+        <div class="strummings-container" id="strummingsContainer"></div>
+      </div>
+
+      <p class="hint">
+        <b>Pro Tip:</b> Single-click a library chord to select it. Double-click
+        to edit/delete.
+      </p>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">Edit Chord</h3>
+          <input
+            type="text"
+            id="chordName"
+            placeholder="Chord Name"
+            maxlength="10"
+          />
+        </div>
+        <div class="modal-body">
+          <div class="string-grid" id="stringInputs"></div>
+          <div class="preview-panel">
+            <canvas id="previewCanvas" width="180" height="150"></canvas>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-remove" id="removeBtn" onclick="removeChord()">
+            Remove
+          </button>
+          <div class="right-btns">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-save" id="saveBtn" onclick="saveChord()">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
