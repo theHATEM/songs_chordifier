@@ -16,14 +16,29 @@ let currentStep = 0;
 let timerId = null;
 let bpm = 120;
 let audioCtx = null;
-let pages = [];
+let pages = JSON.parse(localStorage.getItem("myPages")) || [];
 let pageIndex = 0;
+let loop = false;
 
 class PageObject {
   constructor(strummingPattern, chordSequence, resolution) {
     this.strummingPattern = [...strummingPattern];
     this.chordSequence = [...chordSequence];
     this.resolution = resolution;
+  }
+}
+
+function changeLoopValue() {
+  loop = !loop;
+}
+
+function initPages() {
+  for (let i = 0; i < pages.length; i++) {
+    const newDiv = document.createElement("div");
+    newDiv.onclick = changePage;
+    newDiv.innerText = i + 1;
+    newDiv.classList.add("page-slide");
+    pagesContainer.appendChild(newDiv);
   }
 }
 
@@ -41,6 +56,7 @@ function addNewPage() {
   newDiv.innerText = pages.length;
   newDiv.classList.add("page-slide");
   pagesContainer.appendChild(newDiv);
+  localStorage.setItem("myPages", JSON.stringify(pages));
 }
 
 function changePage(event) {
@@ -49,7 +65,6 @@ function changePage(event) {
 
 function changePageIndex(newPageIndex) {
   let loadedPage = pages[newPageIndex];
-  console.log(loadedPage);
   strummingPattern = [...loadedPage.strummingPattern];
   resolution = loadedPage.resolution;
   chordSequence = [...loadedPage.chordSequence];
@@ -100,12 +115,16 @@ function startInterval() {
   timerId = setInterval(() => {
     currentStep = currentStep + 1;
     if (currentStep >= resolution) {
-      if (pageIndex >= pages.length - 1) {
+      if (pageIndex >= pages.length - 1 && !loop) {
         toggleTimer();
         return;
+      } else if (pageIndex >= pages.length - 1 && loop) {
+        currentStep = 0;
+        pageIndex = 0;
+      } else {
+        currentStep = 0;
+        pageIndex++;
       }
-      currentStep = 0;
-      pageIndex++;
       changePageIndex(pageIndex);
     }
 
@@ -376,7 +395,7 @@ function clearAllChords() {
     location.reload();
   }
 }
-
+initPages();
 renderChords();
 renderStrumming();
 renderChordLane();
